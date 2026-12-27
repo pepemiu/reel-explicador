@@ -1,0 +1,62 @@
+<template>
+  <style>
+    @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit.ttf"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    /* Bloque de subtítulo: arriba, centrado, 860 px, máx. 2 líneas */
+    .cg {
+      position: absolute; left: 110px; top: 360px; width: 860px;
+      text-align: center; font-family: "Outfit", sans-serif; font-weight: 650;
+      font-size: 62px; line-height: 1.22; color: #fff; opacity: 0;
+      letter-spacing: -0.2px;
+    }
+    .w { display: inline-block; position: relative; opacity: 0; color: rgba(255, 255, 255, 0.48); }
+    /* Palabra clave: caja de selección de editor de diseño */
+    .k { padding: 0 10px; margin: 0 -4px; z-index: 1; }
+    .sel {
+      position: absolute; inset: -2px 0 -4px 0; z-index: -1;
+      border: 3px solid #1D7EFF; border-radius: 8px; background: rgba(12, 16, 28, 0.55);
+      opacity: 0; transform-origin: 50% 50%;
+    }
+    .sel b {
+      position: absolute; width: 14px; height: 14px; border-radius: 50%;
+      background: #1D7EFF; box-shadow: 0 0 0 2px #fff;
+    }
+    .sel b:first-child { left: -9px; top: -9px; }
+    .sel b:last-child { right: -9px; bottom: -9px; }
+  </style>
+
+  <div id="root" data-composition-id="subtitulos" data-width="1080" data-height="1920" data-layout-allow-overlap>
+      <!--GRUPOS-->
+      <!--/GRUPOS-->
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const ACTIVA = "#FFFFFF";
+      const DICHA = "rgba(255,255,255,0.48)";
+
+      document.querySelectorAll("#root .cg").forEach((g) => {
+        const s = +g.dataset.s, e = +g.dataset.e;
+        tl.set(g, { opacity: 1 }, s);
+        tl.set(g, { opacity: 0 }, e);
+        const ws = [...g.querySelectorAll(".w")];
+        ws.forEach((w, i) => {
+          const ws_ = +w.dataset.s;
+          // aparece cuando se dice, en blanco; pasa a gris cuando empieza la siguiente
+          tl.fromTo(w, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.08, ease: "power1.out" }, ws_);
+          tl.set(w, { color: ACTIVA }, ws_);
+          const sig = ws[i + 1];
+          const sel = w.querySelector(".sel");
+          // la clave se queda blanca dentro de su selección hasta que cierra el grupo
+          if (sig && !sel) tl.set(w, { color: DICHA }, +sig.dataset.s);
+          if (sel) {
+            tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.2)" }, ws_);
+          }
+        });
+      });
+
+      window.__timelines["subtitulos"] = tl;
+    })();
+  </script>
+</template>

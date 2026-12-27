@@ -1,0 +1,10 @@
+# DEMO de la plantilla (tema cualquiera): sustituir por el guion aprobado.
+# Una frase por línea. [ETIQUETA] opcional, *clave* = selección azul (una sola palabra),
+# {nota} = cifra de pantalla, no se lee. Las líneas que empiezan por # se ignoran.
+[GANCHO] ¿Por qué los aviones vuelan a once *kilómetros* de altura? {11 km}
+[DATO] No es por las vistas. Es por el *aire*.
+[MECANISMO] Aquí abajo el aire es espeso, y cada metro hay que *apartarlo*.
+[MECANISMO] A once kilómetros queda menos de un *tercio*. {30 %}
+[MECANISMO] Menos aire que frena, menos *combustible*.
+[GIRO] ¿Y por qué no subir más? Porque las alas también necesitan aire para *sostenerse*.
+[BUCLE] Así que la próxima vez que mires al cielo, pregúntate:
